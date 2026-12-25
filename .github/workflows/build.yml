@@ -1,0 +1,59 @@
+name: Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+concurrency:
+  group: ${{ github.ref }}
+  cancel-in-progress: true
+
+# macOS only for now: the web view editor needs extra setup on Windows and Linux.
+jobs:
+  macos:
+    runs-on: macos-15
+    permissions:
+      contents: write # to publish a release for a version tag
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - run: brew install ninja
+
+      # A tag must say the same version as the VERSION file, which names the files.
+      - name: Check the tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: test "$GITHUB_REF_NAME" = "v$(cat VERSION)"
+
+      - name: Configure
+        run: cmake --preset release
+
+      - name: Build
+        run: cmake --build --preset release
+
+      - name: Test
+        run: ctest --preset release
+
+      - name: Pluginval
+        run: |
+          curl -LO https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_macOS.zip
+          unzip -q pluginval_macOS.zip
+          pluginval.app/Contents/MacOS/pluginval --strictness-level 10 --verbose --validate Builds-release/Emberline_artefacts/Release/VST3/Emberline.vst3
+
+      - name: Make release files (unsigned)
+        run: bash packaging/make_release.sh
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Emberline-macOS
+          path: release/
+
+      - name: Publish the release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" release/* --verify-tag --title "Emberline $GITHUB_REF_NAME" --notes-file packaging/RELEASE_NOTES.md

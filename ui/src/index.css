@@ -1,0 +1,358 @@
+/* The reference track window, 760 x 540 (the size is set in source/PluginEditor.cpp). */
+:root {
+  --bg: #17132b;
+  --deep: #0f0c1f;
+  --panel: #221c3f;
+  --button: #3b3266;
+  --ink: #f5f3ff;
+  --muted: #b9b2dc;
+  --faint: #7d76a6;
+  --accent: #c084fc;
+  --mix: #3dd6f5;
+  --reference: #ff9f43;
+  --song: #ff7a9c;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 13px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  overflow: hidden;
+}
+
+button {
+  font: inherit;
+  font-weight: 700;
+  border: 0;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+.plugin {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 20px 0;
+}
+
+h1 {
+  margin: 0;
+  font-size: 20px;
+}
+
+h2 {
+  margin: 0 0 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 36px;
+}
+
+.badge {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* ---- Song slots ---- */
+
+.slots {
+  display: flex;
+  gap: 8px;
+}
+
+.slot {
+  width: 145px;
+  height: 40px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding: 0 8px;
+  border: 2px solid var(--song);
+  border-radius: 12px;
+  background: var(--song);
+  color: var(--bg);
+}
+
+.slot-empty {
+  border: 2px dashed #4b417d;
+  background: transparent;
+  color: var(--muted);
+}
+
+.load {
+  width: 104px;
+  margin-left: auto;
+  border-radius: 12px;
+  background: var(--button);
+  color: var(--ink);
+}
+
+.load:disabled {
+  color: var(--faint);
+}
+
+/* ---- Waveform ---- */
+
+.wave {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 92px;
+  padding: 0 8px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--deep);
+  color: var(--ink);
+  touch-action: none;
+}
+
+.wave-bar {
+  background: var(--song);
+  width: 3px;
+  flex-shrink: 0;
+  border-radius: 2px;
+}
+
+.wave-loop {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border: 2px solid #fff;
+  border-radius: 8px;
+  text-align: left;
+}
+
+.wave-loop span {
+  position: absolute;
+  top: 3px;
+  left: 4px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #fff;
+  color: var(--bg);
+  font-size: 10px;
+}
+
+.wave-empty {
+  flex-direction: column;
+  justify-content: center;
+  border: 2px dashed var(--accent);
+  font-size: 17px;
+}
+
+.wave-empty span {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.warning {
+  margin: 0 0 0 auto;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #ffd84d;
+  color: #2b2000;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.slot[aria-pressed="false"]:not(.slot-empty) {
+  background: transparent;
+  color: var(--song);
+}
+
+.slot-empty[aria-pressed="true"] {
+  border-style: solid;
+}
+
+.slot-missing,
+.slot.slot-missing[aria-pressed] {
+  border-color: #ff9aa2;
+  background: #4a1620;
+  color: #ff9aa2;
+}
+
+.wave-missing {
+  border-color: #ff9aa2;
+  color: #ff9aa2;
+  font-weight: 700;
+}
+
+.find {
+  margin-top: 8px;
+  padding: 6px 16px;
+  border-radius: 10px;
+  background: #ff9aa2;
+  color: #3a070d;
+  font-size: 13px;
+}
+
+.nudge {
+  margin-left: auto;
+  margin-right: 8px;
+}
+
+.error {
+  color: #ff9aa2;
+}
+
+.times {
+  display: flex;
+  justify-content: space-between;
+  height: 16px;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ---- Match ---- */
+
+.match-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.match {
+  width: 130px;
+  height: 36px;
+  border-radius: 10px;
+  background: #4ade80;
+  color: #052e14;
+  font-size: 15px;
+}
+
+.match:disabled,
+.option:disabled {
+  background: #2a2450;
+  color: var(--faint);
+}
+
+.match-text {
+  margin-left: auto;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--panel);
+  color: #86efac;
+  font-weight: 700;
+}
+
+/* ---- A/B switch ---- */
+
+.ab {
+  display: flex;
+  gap: 12px;
+}
+
+.ab-button {
+  flex: 1;
+  height: 66px;
+  border: 3px solid var(--side);
+  border-radius: 16px;
+  background: transparent;
+  color: var(--side);
+  font-size: 22px;
+  letter-spacing: 0.04em;
+}
+
+.ab-button span {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+.ab-mix {
+  --side: var(--mix);
+  --on-ink: #06222b;
+}
+
+.ab-reference {
+  --side: var(--reference);
+  --on-ink: #2b1400;
+}
+
+.ab-button[aria-pressed="true"] {
+  background: var(--side);
+  color: var(--on-ink);
+}
+
+.ab-button:disabled {
+  border-color: var(--button);
+  color: var(--faint);
+}
+
+/* ---- Footer ---- */
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  flex: 1;
+  margin: 2px -20px 0;
+  padding: 0 20px;
+  background: var(--panel);
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.choice-label {
+  width: 56px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.option {
+  min-width: 44px;
+  height: 30px;
+  padding: 0 18px;
+  border-radius: 10px;
+  background: var(--button);
+  color: var(--ink);
+}
+
+.option[aria-pressed="true"] {
+  background: var(--accent);
+  color: #22083a;
+}
+
+.lock {
+  width: 100px;
+  height: 36px;
+}
