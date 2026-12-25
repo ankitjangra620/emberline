@@ -1,7 +1,7 @@
 # Emberline
 
 A VST3 audio plugin (and standalone app): JUCE and C++ for the sound, React for the window.
-Based on the [Pamplejuce](https://github.com/sudara/pamplejuce) template (MIT, see LICENSE).
+Based on the [Pamplejuce](https://github.com/sudara/pamplejuce) template (MIT, see LICENSE-Pamplejuce).
 
 Emberline switches between your mix and a reference song at matched loudness. Put it last on your
 master channel, load a song, play your mix for 10 seconds, press Match and flip between the two.
@@ -60,6 +60,10 @@ A Debug build loads that dev server instead of its built-in page when the DAW is
 
 - Set your company name, bundle ID and the two four-character plugin codes in `CMakeLists.txt`.
   Do not change the codes after release: DAW projects store them.
-- Check the JUCE licence terms that apply to you.
 - Only macOS has been built so far. A GitHub workflow builds and checks it.
 - To release: update `VERSION` and `packaging/RELEASE_NOTES.md`, then push a tag such as `v0.0.1`.
+
+## Licence
+
+Emberline is free software under the [GNU AGPLv3](LICENSE). It is built with
+[JUCE](https://juce.com), used under the AGPLv3.

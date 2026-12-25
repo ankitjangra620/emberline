@@ -13,3 +13,6 @@ Only install it if you trust the source. `SHA256SUMS.txt` lets you check the dow
 
 ## Use
 Put Emberline last on your master channel, load a song, play your mix for 10 seconds, press Match, then switch between My Mix and Reference. GarageBand cannot load VST3 plugins.
+
+## Licence
+GNU AGPLv3. The source for this release is in this repository at the release tag (with submodules).
